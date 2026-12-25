@@ -99,14 +99,14 @@ def unescape(s):
 
 
 def word(w):
-    """(text, dynamic, param names) of a shfmt Word."""
+    """(text, dynamic, param names) of a shfmt Word. shfmt omits an empty Value ('')."""
     out, dyn, params = [], False, []
     for p in (w or {}).get("Parts", []):
         t = p.get("Type")
         if t == "Lit":
-            out.append(unescape(p["Value"]))
+            out.append(unescape(p.get("Value", "")))
         elif t == "SglQuoted":
-            v = p["Value"]
+            v = p.get("Value", "")
             if p.get("Dollar"):
                 v = v.replace("\\e", "\\x1b").replace("\\E", "\\x1b")
                 with warnings.catch_warnings():

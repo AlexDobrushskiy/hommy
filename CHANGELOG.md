@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `wacli-guard` reads a command with empty quotes (`''`) instead of failing on it, so a read-only `wacli` command that
+  contains them no longer asks for approval. Sends still ask.
+
 ## v0.1.0
 
 The first public release: a Telegram voice note becomes an errand that an interactive Claude Code session on your Mac

@@ -215,6 +215,15 @@ func wacliCases(t *testing.T) map[string]string {
 		`"$(command -v wacli)" --json chats list`:            "pass",
 		"w=$(command -v wacli); $w --json messages search x": "pass",
 		"n=$(wacli --json chats list | wc -l); echo $n":      "pass",
+		// empty quotes: shfmt omits the Value field
+		"wacli --json messages search ''":             "pass",
+		"echo ''; wacli --json chats list":            "pass",
+		"FOO='' wacli --json chats list":              "pass",
+		"wacli --json messages search $''":            "pass",
+		"wacli send text --to x --message ''":         "ask",
+		"echo ''; wacli send text --to x --message y": "ask",
+		"FOO='' wacli send text --to x --message y":   "ask",
+		"WACLI_READONLY='' wacli chats list":          "ask",
 		// fail closed: shfmt can't parse it (or a script it runs), so it is not checked
 		"\"$(command -v wacli)\" send text --to x --message y\nfi": "ask",
 		"wacli --json chats list\nfi":                              "ask",
